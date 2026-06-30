@@ -1,4 +1,4 @@
-# Wayfinder Router Lab
+# Routing algorithm
 
 A local playground to experiment with Wayfinder routing before integrating it into the main AI assistant.
 
