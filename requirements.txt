@@ -1,0 +1,5 @@
+wayfinder-router[gateway]
+litellm
+openai
+python-dotenv
+rich

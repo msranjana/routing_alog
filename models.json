@@ -1,0 +1,22 @@
+{
+  "models": [
+    {
+      "name": "gemini-flash",
+      "provider": "gemini",
+      "litellm_model": "gemini/gemini-2.5-flash",
+      "context": 1000000,
+      "latency": "low",
+      "cost": "low",
+      "enabled": true
+    },
+    {
+      "name": "gpt-4.1",
+      "provider": "openai",
+      "litellm_model": "openai/gpt-4.1",
+      "context": 128000,
+      "latency": "medium",
+      "cost": "high",
+      "enabled": true
+    }
+  ]
+}

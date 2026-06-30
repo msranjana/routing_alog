@@ -1,0 +1,22 @@
+{
+  "tiers": [
+    {
+      "name": "small",
+      "min_score": 0.0,
+      "max_score": 0.5,
+      "model": "gemini-flash"
+    },
+    {
+      "name": "large",
+      "min_score": 0.5,
+      "max_score": 0.85,
+      "model": "gemini-flash"
+    },
+    {
+      "name": "reasoning",
+      "min_score": 0.85,
+      "max_score": 1.0,
+      "model": "gpt-4.1"
+    }
+  ]
+}
