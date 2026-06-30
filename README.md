@@ -20,8 +20,3 @@ A experiment with Wayfinder routing before integrating it into the main code.
 3. Configure routing tiers in `routing.json` and available models in `models.json`
 4. Run: `python app.py`
 
-## Notes
-
-- HuggingFace free-tier inference can be slow/unreliable (cold starts, occasional 504s)
-- Wayfinder scoring is calibrated via `wayfinder-router calibrate` against labeled prompts
-- Custom scoring logic in `scorer.py` enhances complexity detection for technical prompts
