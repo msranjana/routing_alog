@@ -1,21 +1,39 @@
 {
   "models": [
     {
+      "name": "hf-qwen2.5-7b",
+      "provider": "huggingface",
+      "litellm_model": "huggingface/Qwen/Qwen2.5-7B-Instruct",
+      "context": 32768,
+      "latency": "medium",
+      "cost": "free",
+      "enabled": true
+    },
+    {
+      "name": "hf-qwen2.5-coder-7b",
+      "provider": "huggingface",
+      "litellm_model": "huggingface/Qwen/Qwen2.5-Coder-7B-Instruct",
+      "context": 32768,
+      "latency": "medium",
+      "cost": "free",
+      "enabled": true
+    },
+    {
+      "name": "hf-llama3-8b",
+      "provider": "huggingface",
+      "litellm_model": "huggingface/meta-llama/Meta-Llama-3-8B-Instruct",
+      "context": 8192,
+      "latency": "medium",
+      "cost": "free",
+      "enabled": true
+    },
+    {
       "name": "gemini-flash",
       "provider": "gemini",
       "litellm_model": "gemini/gemini-2.5-flash",
       "context": 1000000,
       "latency": "low",
       "cost": "low",
-      "enabled": true
-    },
-    {
-      "name": "gpt-4.1",
-      "provider": "openai",
-      "litellm_model": "openai/gpt-4.1",
-      "context": 128000,
-      "latency": "medium",
-      "cost": "high",
       "enabled": true
     }
   ]

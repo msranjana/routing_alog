@@ -90,10 +90,54 @@ class WayfinderScorer:
             f"Latency: {latency_ms:.2f}ms"
         )
 
+        # Apply custom scoring adjustment for better complexity detection
+        adjusted_score = self._adjust_score(prompt, output["score"])
+
+        self.logger.info(
+            f"Score: {adjusted_score:.2f}, "
+            f"Recommendation: {output['recommendation']}, "
+            f"Latency: {latency_ms:.2f}ms"
+        )
+
         return RoutingDecision(
-            score=output["score"],
+            score=adjusted_score,
             recommendation=output["recommendation"],
             features=output.get("features", {}),
             latency_ms=latency_ms,
             raw_output=output
         )
+
+    def _adjust_score(self, prompt: str, original_score: float) -> float:
+        """Apply custom scoring logic to better detect complexity."""
+        complexity_keywords = [
+            "implement", "design", "architecture", "algorithm", "consensus",
+            "distributed", "compiler", "database", "schema", "optimization",
+            "system", "protocol", "framework", "pattern", "structure"
+        ]
+        
+        code_keywords = [
+            "code", "function", "class", "method", "variable", "syntax",
+            "programming", "debug", "compile", "execute", "runtime"
+        ]
+        
+        prompt_lower = prompt.lower()
+        
+        # Count complexity indicators
+        complexity_count = sum(1 for keyword in complexity_keywords if keyword in prompt_lower)
+        code_count = sum(1 for keyword in code_keywords if keyword in prompt_lower)
+        
+        # Word length and structure complexity
+        words = prompt.split()
+        avg_word_length = sum(len(word) for word in words) / len(words) if words else 0
+        
+        # Calculate adjusted score
+        base_score = original_score
+        complexity_boost = complexity_count * 0.15
+        code_boost = code_count * 0.1
+        length_boost = min(len(words) / 50, 0.2)  # Up to 0.2 boost for length
+        vocab_boost = min(avg_word_length / 10, 0.1)  # Up to 0.1 boost for vocabulary
+        
+        adjusted_score = base_score + complexity_boost + code_boost + length_boost + vocab_boost
+        
+        # Cap at 1.0
+        return min(adjusted_score, 1.0)

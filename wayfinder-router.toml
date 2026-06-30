@@ -7,7 +7,14 @@
 [routing]
 # Structural cut: prompts scoring below this stay on the local arm; at or above it
 # they escalate to cloud. Tune with `wayfinder-router calibrate`, or /threshold in chat.
-threshold = 0.08
+threshold = 0.01
+
+[scoring.weights]
+word_count = 5
+reasoning_term_count = 8
+constraint_term_count = 6
+math_symbol_count = 4
+code_block_count = 3
 
 # Local arm — Ollama (OpenAI-compatible, keyless). Start it with `ollama serve`,
 # then pull the model: `ollama pull llama3.1`.

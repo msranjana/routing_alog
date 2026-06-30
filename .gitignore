@@ -47,5 +47,5 @@ logs/
 Thumbs.db
 
 # Project specific
-temp_*.py
+#temp_*.py
 *.bak
